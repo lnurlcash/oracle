@@ -9,7 +9,7 @@
 # (COPY --from=builder below) unnoticed. Update deliberately: `docker pull
 # python:3.12-slim` / `docker pull ghcr.io/astral-sh/uv:latest`, then swap
 # in the new Digest each reports.
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS builder
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:latest@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9 /uv /usr/local/bin/uv
 
@@ -20,7 +20,7 @@ RUN uv sync --frozen --no-dev --no-cache --no-install-project
 
 # Stage 2: Python runtime - no uv, no compilers, just the venv built above
 # plus the app's own source
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runtime
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS runtime
 
 WORKDIR /app
 
